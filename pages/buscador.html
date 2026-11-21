@@ -2,60 +2,94 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Buscar Servicios | Plataforma de Servicios Sociales</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buscar servicios | ServiConecta</title>
+  <meta name="description" content="Busca servicios sociales y públicos por palabra clave, categoría y ubicación.">
+  <meta name="theme-color" content="#0f2a4a">
+  <link rel="icon" type="image/svg+xml" href="../img/icono.svg">
   <link rel="stylesheet" href="../css/estilos.css">
 </head>
-<body>
+<body data-pagina="buscador">
 
-  <header>
-    <h1>Plataforma de Servicios Sociales</h1>
-    <nav>
+  <a class="salto" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interna">
+      <a class="marca" href="../index.html">
+        <svg class="logo" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M9 25 18 11l9 14" fill="none" stroke="#8fb0ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="25" r="4.5" fill="#fff"/><circle cx="27" cy="25" r="4.5" fill="#fff"/><circle cx="18" cy="11" r="5.5" fill="#ffc24a"/></svg>
+        <span>ServiConecta</span>
+      </a>
+      <nav class="nav-principal" aria-label="Navegación principal">
       <ul>
         <li><a href="../index.html">Inicio</a></li>
-        <li><a href="buscador.html">Buscar servicios</a></li>
-        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="buscador.html" aria-current="page">Buscar servicios</a></li>
+        <li><a href="faq.html">Preguntas frecuentes</a></li>
         <li><a href="login.html">Iniciar sesión</a></li>
-        <li><a href="registro.html">Registrarse</a></li>
+        <li><a href="registro.html" class="nav-destacado">Registrarse</a></li>
       </ul>
-    </nav>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Buscar Servicios</h2>
+  <main id="contenido" tabindex="-1">
+    <div class="cabecera-pagina">
+      <div class="contenedor">
+        <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="../index.html">Inicio</a></li><li><span aria-current="page">Buscar servicios</span></li></ol></nav>
+        <h1>Buscar servicios</h1>
+        <p class="lead">Filtra por palabra clave, categoría y ubicación. Todos los campos son opcionales.</p>
+      </div>
+    </div>
 
-      <form>
-        <label for="busqueda">Buscar por palabra clave:</label><br>
-        <input type="text" id="busqueda" name="busqueda"><br><br>
+    <div class="contenedor dos-col">
+      <section class="panel" aria-labelledby="titulo-filtros">
+        <h2 id="titulo-filtros">Filtros</h2>
+        <form id="form-buscar" role="search" action="buscador.html" method="get">
+          <div class="campo">
+            <label for="busqueda">Palabra clave</label>
+            <p class="pista" id="busqueda-pista">Por ejemplo: vacunas, beca, subsidio.</p>
+            <input type="search" id="busqueda" name="q" aria-describedby="busqueda-pista">
+          </div>
+          <div class="campo">
+            <label for="categoria">Categoría</label>
+            <select id="categoria" name="categoria">
+              <option value="">Todas las categorías</option>
+                          </select>
+          </div>
+          <div class="campo">
+            <label for="ubicacion">Ubicación</label>
+            <p class="pista" id="ubicacion-pista">Ciudad o barrio. Por ejemplo: Barrio Norte.</p>
+            <input type="text" id="ubicacion" name="ubicacion" autocomplete="address-level2" aria-describedby="ubicacion-pista">
+          </div>
+          <div class="acciones">
+            <button class="boton" type="submit">Buscar servicios</button>
+            <button class="boton boton-secundario" type="reset">Borrar filtros</button>
+          </div>
+        </form>
+      </section>
 
-        <label for="categoria">Categoría:</label><br>
-        <select id="categoria" name="categoria">
-          <option value="salud">Salud</option>
-          <option value="educacion">Educación</option>
-          <option value="vivienda">Vivienda</option>
-          <option value="empleo">Empleo</option>
-        </select><br><br>
+      <div>
+        <section aria-labelledby="titulo-resultados">
+          <h2 id="titulo-resultados">Resultados</h2>
+          <p class="resumen-resultados" id="resumen" role="status"></p>
+          <ul class="lista-servicios" id="resultados"></ul>
+        </section>
 
-        <label for="ubicacion">Ubicación:</label><br>
-        <input type="text" id="ubicacion" name="ubicacion" placeholder="Ciudad o barrio"><br><br>
-
-        <button type="submit">Buscar</button>
-      </form>
-
-      <h3>Resultados</h3>
-      <ul>
-        <li><a href="categoria.html">Ver servicios de Salud</a></li>
-        <li><a href="categoria.html">Ver servicios de Educación</a></li>
-        <li><a href="categoria.html">Ver servicios de Vivienda</a></li>
-      </ul>
-    </section>
+        <section class="mt-1" aria-labelledby="titulo-explorar">
+          <h2 id="titulo-explorar">Explorar por categoría</h2>
+          <ul class="enlaces-cat" id="enlaces-cat"></ul>
+        </section>
+      </div>
+    </div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Plataforma de Servicios Sociales</p>
+  <footer class="pie">
+    <div class="contenedor">
+      <p>&copy; 2026 ServiConecta. Prototipo MVP del proyecto de Programación Orientada a la Web, 2026B.</p>
+      <p>Esta página está diseñada siguiendo los principios de accesibilidad WCAG: perceptible, operable, comprensible y robusta.</p>
+    </div>
   </footer>
 
+  <script src="../js/db.js"></script>
   <script src="../js/main.js"></script>
 </body>
 </html>

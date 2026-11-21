@@ -2,37 +2,137 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Inicio | Plataforma de Servicios Sociales</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Inicio | ServiConecta</title>
+  <meta name="description" content="Encuentra servicios sociales y públicos de salud, educación, vivienda y empleo, y consulta sus requisitos.">
+  <meta name="theme-color" content="#0f2a4a">
+  <link rel="icon" type="image/svg+xml" href="img/icono.svg">
   <link rel="stylesheet" href="css/estilos.css">
 </head>
-<body>
+<body data-pagina="inicio">
 
-  <header>
-    <h1>Plataforma de Servicios Sociales</h1>
-    <nav>
+  <a class="salto" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interna">
+      <a class="marca" href="index.html">
+        <svg class="logo" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M9 25 18 11l9 14" fill="none" stroke="#8fb0ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="25" r="4.5" fill="#fff"/><circle cx="27" cy="25" r="4.5" fill="#fff"/><circle cx="18" cy="11" r="5.5" fill="#ffc24a"/></svg>
+        <span>ServiConecta</span>
+      </a>
+      <nav class="nav-principal" aria-label="Navegación principal">
       <ul>
-        <li><a href="index.html">Inicio</a></li>
+        <li><a href="index.html" aria-current="page">Inicio</a></li>
         <li><a href="pages/buscador.html">Buscar servicios</a></li>
-        <li><a href="pages/faq.html">FAQ</a></li>
+        <li><a href="pages/faq.html">Preguntas frecuentes</a></li>
         <li><a href="pages/login.html">Iniciar sesión</a></li>
-        <li><a href="pages/registro.html">Registrarse</a></li>
+        <li><a href="pages/registro.html" class="nav-destacado">Registrarse</a></li>
       </ul>
-    </nav>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Bienvenido/a</h2>
-      <p>Encuentra y accede fácilmente a servicios sociales y públicos cerca de ti.</p>
-      <a href="pages/buscador.html">Buscar un servicio</a>
+  <main id="contenido" tabindex="-1">
+    <div class="contenedor" id="zona-bienvenida"></div>
+    <div class="hero">
+      <div class="contenedor hero-grid">
+        <div>
+          <h1>Encuentra el servicio público que necesitas, cerca de ti</h1>
+          <p class="hero-sub">Salud, educación, vivienda y empleo en un solo lugar. Consulta qué requisitos necesitas antes de ir.</p>
+
+          <form class="buscar-rapido" action="pages/buscador.html" method="get" role="search" aria-labelledby="titulo-buscar">
+            <h2 id="titulo-buscar">Busca un servicio</h2>
+            <div class="grid-campos">
+              <div class="campo">
+                <label for="inicio-categoria">Categoría</label>
+                <select id="inicio-categoria" name="categoria">
+                  <option value="">Todas las categorías</option>
+                                  </select>
+              </div>
+              <div class="campo">
+                <label for="inicio-ubicacion">Ubicación</label>
+                <input type="text" id="inicio-ubicacion" name="ubicacion" autocomplete="address-level2" aria-describedby="inicio-ubicacion-pista">
+              </div>
+            </div>
+            <p class="pista" id="inicio-ubicacion-pista">Ciudad o barrio. Puedes dejar los campos vacíos para ver todo.</p>
+            <button class="boton" type="submit">Buscar servicios</button>
+          </form>
+        </div>
+        <svg class="hero-red" viewBox="0 0 480 400" fill="none" aria-hidden="true" focusable="false">
+          <g stroke="#6f93d6" stroke-width="2.5" stroke-linecap="round">
+            <path d="M110 80 220 70 170 180 60 300"/><path d="M170 180 300 260 420 330"/>
+            <path d="M220 70 400 130 300 260"/><path d="M60 300 300 260"/><path d="M400 130 440 230"/>
+          </g>
+          <g fill="#fff"><circle cx="110" cy="80" r="9"/><circle cx="220" cy="70" r="11"/><circle cx="60" cy="300" r="12"/>
+            <circle cx="420" cy="330" r="10"/><circle cx="440" cy="230" r="8"/></g>
+          <circle cx="170" cy="180" r="22" fill="#ffc24a"/><circle cx="400" cy="130" r="16" fill="#ffc24a"/>
+          <circle cx="300" cy="260" r="34" fill="#0f2a4a" stroke="#ffc24a" stroke-width="4"/>
+          <circle cx="300" cy="260" r="13" fill="#fff"/>
+        </svg>
+      </div>
+    </div>
+
+    <section class="bloque" aria-labelledby="titulo-categorias">
+      <div class="contenedor">
+        <h2 id="titulo-categorias">Explora por categoría</h2>
+        <ul class="tiles" id="tiles-categorias"></ul>
+      </div>
+    </section>
+
+    <section class="bloque bloque-papel" aria-labelledby="titulo-pasos">
+      <div class="contenedor">
+        <h2 id="titulo-pasos">Cómo funciona</h2>
+        <ol class="pasos">
+          <li>
+            <h3>Busca</h3>
+            <p>Elige una categoría y escribe tu barrio o ciudad.</p>
+          </li>
+          <li>
+            <h3>Revisa los requisitos</h3>
+            <p>Cada servicio indica, con palabras claras, qué documentos necesitas.</p>
+          </li>
+          <li>
+            <h3>Solicita y haz seguimiento</h3>
+            <p>Envía tu solicitud y recibe un aviso cada vez que cambie su estado.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="bloque bloque-cta" aria-labelledby="titulo-cta" data-solo="visitante">
+      <div class="contenedor cta-grid">
+        <div>
+          <h2 id="titulo-cta">¿Quieres solicitar un servicio?</h2>
+          <p>Crea una cuenta gratuita para enviar solicitudes y recibir avisos sobre su estado.</p>
+        </div>
+        <div class="acciones">
+          <a class="boton" href="pages/registro.html">Registrarse</a>
+          <a class="boton boton-secundario" href="pages/faq.html">Leer preguntas frecuentes</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque bloque-cta" aria-labelledby="titulo-cta-sesion" data-solo="sesion" hidden>
+      <div class="contenedor cta-grid">
+        <div>
+          <h2 id="titulo-cta-sesion">¿Qué quieres hacer hoy?</h2>
+          <p>Busca un servicio para solicitarlo o revisa cómo van tus solicitudes.</p>
+        </div>
+        <div class="acciones">
+          <a class="boton" href="pages/buscador.html">Buscar servicios</a>
+          <a class="boton boton-secundario" href="pages/notificaciones.html">Ver mis notificaciones</a>
+        </div>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Plataforma de Servicios Sociales</p>
+  <footer class="pie">
+    <div class="contenedor">
+      <p>&copy; 2026 ServiConecta. Prototipo MVP del proyecto de Programación Orientada a la Web, 2026B.</p>
+      <p>Esta página está diseñada siguiendo los principios de accesibilidad WCAG: perceptible, operable, comprensible y robusta.</p>
+    </div>
   </footer>
 
+  <script src="js/db.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

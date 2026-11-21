@@ -2,39 +2,131 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Panel Administrativo | Plataforma de Servicios Sociales</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel administrativo | ServiConecta</title>
+  <meta name="description" content="Panel para administrar servicios, categorías y usuarios.">
+  <meta name="theme-color" content="#0f2a4a">
+  <link rel="icon" type="image/svg+xml" href="../img/icono.svg">
   <link rel="stylesheet" href="../css/estilos.css">
 </head>
-<body>
+<body data-pagina="admin">
 
-  <header>
-    <h1>Plataforma de Servicios Sociales</h1>
-    <nav>
+  <a class="salto" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interna">
+      <a class="marca" href="../index.html">
+        <svg class="logo" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M9 25 18 11l9 14" fill="none" stroke="#8fb0ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="25" r="4.5" fill="#fff"/><circle cx="27" cy="25" r="4.5" fill="#fff"/><circle cx="18" cy="11" r="5.5" fill="#ffc24a"/></svg>
+        <span>ServiConecta</span>
+      </a>
+      <nav class="nav-principal" aria-label="Navegación principal">
       <ul>
         <li><a href="../index.html">Inicio</a></li>
-        <li><a href="admin.html">Panel Admin</a></li>
+        <li><a href="admin.html" aria-current="page">Panel administrativo</a></li>
         <li><a href="login.html">Cerrar sesión</a></li>
       </ul>
-    </nav>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Panel Administrativo</h2>
-      <ul>
-        <li><a href="categoria.html">Gestionar categorías</a></li>
-        <li><a href="servicio.html">Gestionar servicios</a></li>
-        <li>Gestionar usuarios</li>
-        <li>Ver estadísticas</li>
-      </ul>
-    </section>
+  <main id="contenido" tabindex="-1">
+    <div class="cabecera-pagina">
+      <div class="contenedor">
+        <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="../index.html">Inicio</a></li><li><span aria-current="page">Panel administrativo</span></li></ol></nav>
+        <h1>Panel administrativo</h1>
+        <p class="lead">Gestiona la información que ven las personas en la plataforma.</p>
+      </div>
+    </div>
+
+    <div class="contenedor bloque" id="admin-contenido">
+      <div class="mensaje" id="aviso-admin" hidden tabindex="-1" role="status"></div>
+
+      <nav aria-label="Secciones del panel">
+        <ul class="pestanas" id="pestanas">
+          <li><button type="button" class="boton boton-secundario boton-chico" data-panel="resumen">Resumen</button></li>
+          <li><button type="button" class="boton boton-secundario boton-chico" data-panel="solicitudes">Solicitudes</button></li>
+          <li><button type="button" class="boton boton-secundario boton-chico" data-panel="servicios">Servicios</button></li>
+          <li><button type="button" class="boton boton-secundario boton-chico" data-panel="categorias">Categorías</button></li>
+          <li><button type="button" class="boton boton-secundario boton-chico" data-panel="usuarios">Usuarios</button></li>
+        </ul>
+      </nav>
+
+      <section id="panel-resumen" aria-labelledby="t-resumen" hidden>
+        <h2 id="t-resumen" tabindex="-1">Resumen</h2>
+        <div id="cont-resumen"></div>
+      </section>
+      <section id="panel-solicitudes" aria-labelledby="t-solicitudes" hidden>
+        <h2 id="t-solicitudes" tabindex="-1">Solicitudes</h2>
+        <div class="campo filtro-admin">
+          <label for="filtro-estado">Mostrar solicitudes</label>
+          <select id="filtro-estado">
+            <option value="">Todas</option>
+            <option value="pendiente">Pendientes</option>
+            <option value="en_revision">En revisión</option>
+            <option value="aprobada">Aprobadas</option>
+            <option value="rechazada">Rechazadas</option>
+          </select>
+        </div>
+        <p class="resumen-resultados" id="resumen-solicitudes-admin" role="status"></p>
+        <ul class="lista-admin" id="lista-solicitudes-admin"></ul>
+      </section>
+      <section id="panel-servicios" aria-labelledby="t-servicios" hidden>
+        <h2 id="t-servicios" tabindex="-1">Servicios</h2>
+        <p><button type="button" class="boton" id="btn-nuevo-servicio">Nuevo servicio</button></p>
+        <div class="panel" id="caja-form-servicio" hidden>
+          <h3 id="titulo-form-servicio" tabindex="-1">Nuevo servicio</h3>
+          <p class="nota-form">Todos los campos son obligatorios.</p>
+          <form id="form-servicio" novalidate>
+            <div class="campo"><label for="sv-nombre">Nombre del servicio</label><input type="text" id="sv-nombre" autocomplete="off"></div>
+            <div class="campo"><label for="sv-categoria">Categoría</label><select id="sv-categoria"></select></div>
+            <div class="campo"><label for="sv-ubicacion">Barrio o ciudad</label><input type="text" id="sv-ubicacion" autocomplete="off"></div>
+            <div class="campo"><label for="sv-direccion">Dirección</label><input type="text" id="sv-direccion" autocomplete="off"></div>
+            <div class="campo"><label for="sv-descripcion">Descripción</label><textarea id="sv-descripcion" rows="3"></textarea></div>
+            <div class="campo"><label for="sv-requisitos">Requisitos</label><p class="pista" id="sv-requisitos-pista">Escribe un requisito por línea.</p><textarea id="sv-requisitos" rows="4" aria-describedby="sv-requisitos-pista"></textarea></div>
+            <div class="campo campo-check"><input type="checkbox" id="sv-activo" checked><label for="sv-activo">Visible al público</label></div>
+            <div class="acciones">
+              <button type="submit" class="boton" id="btn-guardar-servicio">Guardar servicio</button>
+              <button type="button" class="boton boton-secundario" id="btn-cancelar-servicio">Cancelar</button>
+            </div>
+          </form>
+        </div>
+        <ul class="lista-admin" id="lista-servicios-admin"></ul>
+      </section>
+      <section id="panel-categorias" aria-labelledby="t-categorias" hidden>
+        <h2 id="t-categorias" tabindex="-1">Categorías</h2>
+        <p><button type="button" class="boton" id="btn-nueva-categoria">Nueva categoría</button></p>
+        <div class="panel" id="caja-form-categoria" hidden>
+          <h3 id="titulo-form-categoria" tabindex="-1">Nueva categoría</h3>
+          <p class="nota-form">Todos los campos son obligatorios.</p>
+          <form id="form-categoria" novalidate>
+            <div class="campo"><label for="ct-nombre">Nombre</label><input type="text" id="ct-nombre" autocomplete="off"></div>
+            <div class="campo"><label for="ct-descripcion">Descripción</label><textarea id="ct-descripcion" rows="3"></textarea></div>
+            <div class="campo"><label for="ct-icono">Icono</label><select id="ct-icono">
+              <option value="general">General</option><option value="salud">Salud (cruz)</option><option value="educacion">Educación (libro)</option>
+              <option value="vivienda">Vivienda (casa)</option><option value="empleo">Empleo (maletín)</option></select></div>
+            <div class="acciones">
+              <button type="submit" class="boton" id="btn-guardar-categoria">Guardar categoría</button>
+              <button type="button" class="boton boton-secundario" id="btn-cancelar-categoria">Cancelar</button>
+            </div>
+          </form>
+        </div>
+        <ul class="lista-admin" id="lista-categorias-admin"></ul>
+      </section>
+      <section id="panel-usuarios" aria-labelledby="t-usuarios" hidden>
+        <h2 id="t-usuarios" tabindex="-1">Usuarios</h2>
+        <ul class="lista-admin" id="lista-usuarios-admin"></ul>
+      </section>
+    </div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Plataforma de Servicios Sociales</p>
+  <footer class="pie">
+    <div class="contenedor">
+      <p>&copy; 2026 ServiConecta. Prototipo MVP del proyecto de Programación Orientada a la Web, 2026B.</p>
+      <p>Esta página está diseñada siguiendo los principios de accesibilidad WCAG: perceptible, operable, comprensible y robusta.</p>
+    </div>
   </footer>
 
+  <script src="../js/db.js"></script>
   <script src="../js/main.js"></script>
 </body>
 </html>
