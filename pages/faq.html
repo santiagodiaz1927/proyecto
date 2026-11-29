@@ -2,44 +2,72 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FAQ | Plataforma de Servicios Sociales</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Preguntas frecuentes | ServiConecta</title>
+  <meta name="description" content="Respuestas a las preguntas más comunes sobre cómo usar ServiConecta.">
+  <meta name="theme-color" content="#0f2a4a">
+  <link rel="icon" type="image/svg+xml" href="../img/icono.svg">
   <link rel="stylesheet" href="../css/estilos.css">
 </head>
-<body>
+<body data-pagina="faq">
 
-  <header>
-    <h1>Plataforma de Servicios Sociales</h1>
-    <nav>
+  <a class="salto" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interna">
+      <a class="marca" href="../index.html">
+        <svg class="logo" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M9 25 18 11l9 14" fill="none" stroke="#8fb0ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="25" r="4.5" fill="#fff"/><circle cx="27" cy="25" r="4.5" fill="#fff"/><circle cx="18" cy="11" r="5.5" fill="#ffc24a"/></svg>
+        <span>ServiConecta</span>
+      </a>
+      <nav class="nav-principal" aria-label="Navegación principal">
       <ul>
         <li><a href="../index.html">Inicio</a></li>
         <li><a href="buscador.html">Buscar servicios</a></li>
-        <li><a href="faq.html">FAQ</a></li>
+        <li><a href="faq.html" aria-current="page">Preguntas frecuentes</a></li>
         <li><a href="login.html">Iniciar sesión</a></li>
-        <li><a href="registro.html">Registrarse</a></li>
+        <li><a href="registro.html" class="nav-destacado">Registrarse</a></li>
       </ul>
-    </nav>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Preguntas Frecuentes</h2>
+  <main id="contenido" tabindex="-1">
+    <div class="cabecera-pagina">
+      <div class="contenedor">
+        <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="../index.html">Inicio</a></li><li><span aria-current="page">Preguntas frecuentes</span></li></ol></nav>
+        <h1>Preguntas frecuentes</h1>
+        <p class="lead">Respuestas cortas a las dudas más comunes.</p>
+      </div>
+    </div>
 
-      <h3>¿Necesito crear una cuenta para buscar servicios?</h3>
-      <p>No, puedes buscar y ver servicios sin registrarte. Solo necesitas una cuenta para solicitar un servicio o recibir notificaciones.</p>
-
-      <h3>¿Cómo sé qué requisitos necesito?</h3>
-      <p>Cada servicio tiene su propia sección de requisitos, visible al entrar en su página de detalle.</p>
-
-      <h3>¿Cómo contacto a un administrador?</h3>
-      <p>Próximamente habilitaremos un canal de soporte directo desde tu panel de usuario.</p>
-    </section>
+    <div class="contenedor-medio bloque faq">
+      <details open>
+        <summary>¿Necesito crear una cuenta para buscar servicios?</summary>
+        <p>No. Puedes buscar y ver servicios sin registrarte. Solo necesitas una cuenta para solicitar un servicio o recibir notificaciones.</p>
+      </details>
+      <details>
+        <summary>¿Cómo sé qué requisitos necesito?</summary>
+        <p>Cada servicio tiene su propia sección de requisitos. Está visible al entrar en la página de detalle del servicio.</p>
+      </details>
+      <details>
+        <summary>¿Cómo sé si mi solicitud fue aprobada?</summary>
+        <p>Cuando el estado de tu solicitud cambie, recibirás un aviso en la sección <a href="notificaciones.html">Notificaciones</a>.</p>
+      </details>
+      <details>
+        <summary>¿Cómo contacto a un administrador?</summary>
+        <p>Próximamente habilitaremos un canal de soporte directo desde tu panel de usuario.</p>
+      </details>
+    </div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Plataforma de Servicios Sociales</p>
+  <footer class="pie">
+    <div class="contenedor">
+      <p>&copy; 2026 ServiConecta. Prototipo MVP del proyecto de Programación Orientada a la Web, 2026B.</p>
+      <p>Esta página está diseñada siguiendo los principios de accesibilidad WCAG: perceptible, operable, comprensible y robusta.</p>
+    </div>
   </footer>
 
+  <script src="../js/db.js"></script>
   <script src="../js/main.js"></script>
 </body>
 </html>

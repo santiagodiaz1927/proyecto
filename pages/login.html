@@ -2,45 +2,77 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iniciar Sesión | Plataforma de Servicios Sociales</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión | ServiConecta</title>
+  <meta name="description" content="Inicia sesión en ServiConecta.">
+  <meta name="theme-color" content="#0f2a4a">
+  <link rel="icon" type="image/svg+xml" href="../img/icono.svg">
   <link rel="stylesheet" href="../css/estilos.css">
 </head>
-<body>
+<body data-pagina="login">
 
-  <header>
-    <h1>Plataforma de Servicios Sociales</h1>
-    <nav>
+  <a class="salto" href="#contenido">Saltar al contenido principal</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecera-interna">
+      <a class="marca" href="../index.html">
+        <svg class="logo" width="36" height="36" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><path d="M9 25 18 11l9 14" fill="none" stroke="#8fb0ee" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="25" r="4.5" fill="#fff"/><circle cx="27" cy="25" r="4.5" fill="#fff"/><circle cx="18" cy="11" r="5.5" fill="#ffc24a"/></svg>
+        <span>ServiConecta</span>
+      </a>
+      <nav class="nav-principal" aria-label="Navegación principal">
       <ul>
         <li><a href="../index.html">Inicio</a></li>
         <li><a href="buscador.html">Buscar servicios</a></li>
-        <li><a href="faq.html">FAQ</a></li>
-        <li><a href="login.html">Iniciar sesión</a></li>
-        <li><a href="registro.html">Registrarse</a></li>
+        <li><a href="faq.html">Preguntas frecuentes</a></li>
+        <li><a href="login.html" aria-current="page">Iniciar sesión</a></li>
+        <li><a href="registro.html" class="nav-destacado">Registrarse</a></li>
       </ul>
-    </nav>
+      </nav>
+    </div>
   </header>
 
-  <main>
-    <section>
-      <h2>Iniciar Sesión</h2>
-      <form>
-        <label for="email">Correo electrónico:</label><br>
-        <input type="email" id="email" name="email" required><br><br>
+  <main id="contenido" tabindex="-1">
+    <div class="cabecera-pagina">
+      <div class="contenedor">
+        <nav class="migas" aria-label="Ruta de navegación"><ol><li><a href="../index.html">Inicio</a></li><li><span aria-current="page">Iniciar sesión</span></li></ol></nav>
+        <h1>Iniciar sesión</h1>
+        <p class="lead">Ingresa para solicitar servicios y ver tus notificaciones.</p>
+      </div>
+    </div>
 
-        <label for="password">Contraseña:</label><br>
-        <input type="password" id="password" name="password" required><br><br>
-
-        <button type="submit">Ingresar</button>
-      </form>
-      <p>¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
-    </section>
+    <div class="contenedor-medio bloque">
+      <div class="panel panel-estrecho">
+        <p class="nota-form">Todos los campos son obligatorios.</p>
+        <form data-formulario="login" action="#" method="post">
+          <div class="campo">
+            <label for="email">Correo electrónico</label>
+            <p class="pista" id="email-pista">Ejemplo: nombre@correo.com</p>
+            <input type="email" id="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" required aria-describedby="email-pista">
+          </div>
+          <div class="campo">
+            <label for="password">Contraseña</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+          </div>
+          <button class="boton" type="submit">Ingresar</button>
+        </form>
+      </div>
+      <details class="mt-1">
+        <summary>Cuentas de prueba para la demostración</summary>
+        <p>Administrador: <strong>admin@serviconecta.co</strong> con contraseña <strong>Admin12345</strong>.</p>
+        <p>Usuario: <strong>usuario@serviconecta.co</strong> con contraseña <strong>Usuario12345</strong>.</p>
+      </details>
+      <p class="mt-1">¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+    </div>
   </main>
 
-  <footer>
-    <p>&copy; 2026 Plataforma de Servicios Sociales</p>
+  <footer class="pie">
+    <div class="contenedor">
+      <p>&copy; 2026 ServiConecta. Prototipo MVP del proyecto de Programación Orientada a la Web, 2026B.</p>
+      <p>Esta página está diseñada siguiendo los principios de accesibilidad WCAG: perceptible, operable, comprensible y robusta.</p>
+    </div>
   </footer>
 
+  <script src="../js/db.js"></script>
   <script src="../js/main.js"></script>
 </body>
 </html>
